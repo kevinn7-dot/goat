@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Little Corner of Our 18 Months · Our Little Day Counter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a class="brand" href="index.html" aria-label="Back to the garden home">✿</a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="menu" aria-label="Pages">
+      <a href="index.html">Garden</a>
+      <a href="page-02.html" aria-current="page">Day Counter &amp; Shore</a>
+      <a href="page-03.html">December Letter</a>
+      <a href="page-04.html">Nicknames</a>
+      <a href="page-05.html">Sindhi</a>
+      <a href="page-06.html">Department</a>
+      <a href="page-07.html">The Long Letter</a>
+      <a href="page-08.html">Eighteen Letters</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section aria-labelledby="counter-title">
+      <div class="wrap">
+        <p class="eyebrow reveal">since 26 June 2025, 6:49 PM IST</p>
+        <h2 id="counter-title" class="reveal delay-1">Look how far we've come.</h2>
+        <p class="lede reveal delay-1">From one ordinary conversation at 6:49 to eighteen months of becoming a little part of each other's everyday lives.</p>
+
+        <div class="counter reveal delay-2" id="counter">
+          <div><span id="c-days">0</span><small>Days</small></div>
+          <div><span id="c-hours">00</span><small>Hours</small></div>
+          <div><span id="c-minutes">00</span><small>Minutes</small></div>
+          <div><span id="c-seconds">00</span><small>Seconds</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="shore-title" style="padding-top:0">
+      <div class="wrap">
+        <h2 id="shore-title" class="reveal">The Little Shore</h2>
+        <p class="reveal">Come sit here for a while. The sun is going down, the sea is quiet, and there's no rush at all.</p>
+
+        <div class="shore reveal zoom">
+          <div class="sun" aria-hidden="true"></div>
+          <div class="cloud c1" aria-hidden="true"></div>
+          <div class="cloud c2" aria-hidden="true"></div>
+          <div class="bird" aria-hidden="true">︾</div>
+          <div class="layer far-sea" aria-hidden="true"></div>
+          <div class="reflection" aria-hidden="true"></div>
+          <svg class="sea-svg s1" viewBox="0 0 1440 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0,15 C120,5 240,25 360,15 C480,5 600,25 720,15 C840,5 960,25 1080,15 C1200,5 1320,25 1440,15 L1440,30 L0,30 Z" fill="#cfe5ea" opacity="0.9"/></svg>
+          <div class="layer near-sea" aria-hidden="true"></div>
+          <svg class="sea-svg s2" viewBox="0 0 1440 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0,18 C90,8 200,30 320,18 C440,8 560,30 680,18 C800,8 920,30 1040,18 C1160,8 1280,30 1440,18 L1440,36 L0,36 Z" fill="#b9d8df"/></svg>
+          <div class="sand" aria-hidden="true"></div>
+          <div class="sea-layer" id="sea" aria-hidden="true"></div>
+
+          <div class="content">
+            <div class="audio-panel" role="group" aria-label="Beach sound controls">
+              <button class="btn" id="audio-toggle" aria-pressed="false">Play the waves</button>
+              <button class="btn ghost" id="audio-mute" aria-pressed="false">Mute</button>
+              <label>Volume
+                <input type="range" id="audio-volume" min="0" max="100" value="60" aria-label="Wave volume">
+              </label>
+              <span class="sound-indicator" id="sound-indicator" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="status" id="audio-status" role="status">Sound is off</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row reveal" style="margin-top:2rem">
+          <button class="btn ghost" id="btn-sit" aria-expanded="false" aria-controls="sit-message">Sit by the shore</button>
+          <button class="btn ghost" id="btn-wave">Messages carried by the waves</button>
+          <button class="btn ghost" id="btn-flower">Leave a little flower</button>
+          <button class="btn ghost" id="btn-stay" aria-expanded="false" aria-controls="stay-message">Stay a little longer</button>
+        </div>
+
+        <div class="shore-message paper" id="sit-message" hidden></div>
+        <div class="shore-message" id="wave-message" role="status" aria-live="polite"></div>
+        <p class="stay" id="stay-message" hidden>There's no rush here, Bauni. Stay for another wave.</p>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="page-links">
+        <a href="index.html">← Back to the garden</a>
+        <a href="page-03.html">Next: the December letter →</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="main.js"></script>
+  <script src="shore.js"></script>
+</body>
+</html>

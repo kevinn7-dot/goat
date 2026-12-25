@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Little Corner of Our 18 Months · Eighteen Little Letters for You</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a class="brand" href="index.html" aria-label="Back to the garden home">✿</a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="menu" aria-label="Pages">
+      <a href="index.html">Garden</a>
+      <a href="page-02.html">Day Counter &amp; Shore</a>
+      <a href="page-03.html">December Letter</a>
+      <a href="page-04.html">Nicknames</a>
+      <a href="page-05.html">Sindhi</a>
+      <a href="page-06.html">Department</a>
+      <a href="page-07.html">The Long Letter</a>
+      <a href="page-08.html" aria-current="page">Eighteen Letters</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section>
+      <div class="wrap">
+        <p class="eyebrow reveal">an archive, kept just for you</p>
+        <h1 class="reveal delay-1">Eighteen Little Letters for You</h1>
+        <p class="lede reveal delay-2">Not every day needs a reason to receive a little reminder that you're loved, appreciated and important. So I left eighteen letters here. Open whichever one your heart needs, whenever you need it.</p>
+        <p class="reveal delay-2">Bauni, I wrote each of these separately, and I wanted each one to sound like me talking to you on a particular kind of day. Some are soft, some are silly, and a couple are just me saying something I should say more often. Start anywhere. Nobody is grading the order.</p>
+
+        <div class="archive-toolbar reveal">
+          <span class="archive-count" id="archive-count" role="status" aria-live="polite">0 of 18 opened</span>
+          <div class="btn-row" style="margin-top:0">
+            <button class="btn ghost" id="random-letter">Open a random letter</button>
+          </div>
+        </div>
+
+        <div class="env-grid" id="env-grid" aria-label="Letter envelopes"></div>
+
+        <div class="archive-closing reveal">
+          <span class="wax" aria-hidden="true"></span>
+          <p class="hand" style="font-size:1.3rem;color:var(--rose-deep)">A last little note from me.</p>
+          <div class="paper" style="text-align:left;max-width:680px;margin:0 auto">
+            <p>Bauni, thank you for eighteen months of being my favourite person to talk to. Thank you for every nickname we've invented, every argument we've pretended to win, and every ordinary moment that somehow became something I treasure. I'm not very good at saying all of this out loud, so I wrote it down, and then I wrote a few more letters, just in case.</p>
+            <p>Whenever you open one of these, I hope you hear me saying that I'm proud of you, I'm glad you're here, and that you're still one of the best things in my life. I hope the next eighteen months, and a lot more after that, have plenty of skies, flowers, beaches, teasing and laughter.</p>
+            <p class="sig">Your idiot best friend, Aryan</p>
+          </div>
+          <div class="flower-sign" aria-hidden="true">✿ ❀ ✿</div>
+          <p class="hand" style="font-size:1.2rem;color:var(--brown-soft)">Made with love, patience, a little Sindhi and eighteen months of friendship.</p>
+        </div>
+
+        <div class="page-links">
+          <a href="page-07.html">← Back to the long letter</a>
+          <a href="index.html">Back to the garden →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="letter-dialog" id="letter-dialog" aria-labelledby="dialog-title">
+    <div class="sheet">
+      <button class="close" id="dialog-close" type="button" aria-label="Close this letter">Close ✕</button>
+      <p class="sheet-num" id="dialog-num"></p>
+      <h3 id="dialog-title"></h3>
+      <div id="dialog-body"></div>
+    </div>
+  </dialog>
+
+  <script src="main.js"></script>
+  <script src="letters.js"></script>
+  <script src="envelopes.js"></script>
+</body>
+</html>

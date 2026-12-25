@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Little Corner of Our 18 Months · A Little Sindhi, Just for You</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a class="brand" href="index.html" aria-label="Back to the garden home">✿</a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="menu" aria-label="Pages">
+      <a href="index.html">Garden</a>
+      <a href="page-02.html">Day Counter &amp; Shore</a>
+      <a href="page-03.html">December Letter</a>
+      <a href="page-04.html">Nicknames</a>
+      <a href="page-05.html" aria-current="page">Sindhi</a>
+      <a href="page-06.html">Department</a>
+      <a href="page-07.html">The Long Letter</a>
+      <a href="page-08.html">Eighteen Letters</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="marigold-bg">
+      <div class="wrap center">
+        <p class="eyebrow reveal">a note in Roman Sindhi</p>
+        <h1 class="reveal delay-1">A Little Sindhi, Just for You</h1>
+        <p class="lede reveal delay-2">Tap the envelope to open it.</p>
+
+        <div class="envelope-wrap reveal zoom">
+          <button class="envelope" id="envelope" aria-expanded="false" aria-controls="letter-area">
+            <span class="flap"></span>
+            <span class="seal" aria-hidden="true">✿</span>
+            <span class="env-label">For Bauni, from Aryan</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="letter-area" hidden>
+      <div class="wrap">
+        <article class="paper sindhi-text reveal" lang="sd-Latn">
+          <p class="hand" style="color:var(--rose-deep);font-size:1.2rem">Bauni,</p>
+
+          <p>Tu mon lai bahut pyari aahen. Tunhinjo naalo mon lai hamesha khushi deendo aahe, ain tunhinjo hasi mon jo din sohno banaindi aahe.</p>
+
+          <p>Asan jo dosti hin 18 maheena thee vayee aahe. Pahrin wari jo guftagoo 6:49 thi shuru thi, ain ajh asan jo dosti ghani wadhi vayi aahe. Eh sabh mon lai ghano keemti aahe.</p>
+
+          <p>Mon tunhinjo shukar guzaar aahyan ke tu mon jo sathi aahen. Dooriyun asan jo vich aahe, pur dil jo fasla koonhe. Tunhinjee galalyoon, chhoti chhoti gallon ain bekar bahas, eh sabh mon lai sohna lagan aahen.</p>
+
+          <p>Tunhinjo pasandida chhoti gharee, asmaan, phool ain samundar aahe. Tu jithe bi hujen, ogeeyon jithe roshan thee wenddi aahen.</p>
+
+          <p>Mon kujh ghaut Sindhi sikhyo aahe, pur ghano kuj hajoon sikhan gha aahe. Agar mon kujh galat chayo, ta maaf kayiju, ain tu mon khe sikhayiju.</p>
+
+          <p>Tu hamesha khush rahe, ain tunhinjo har din saaf asmaan jehro thiye. Kade bi thaki paindi, ta yaad rakhju ke mon tunhinjo sathi aahyan.</p>
+
+          <p>Waheguru ji tunhan khe sada khush rakhe.</p>
+
+          <p class="sig">Tunhinjo dost, Aryan</p>
+        </article>
+
+        <article class="paper translation-block reveal" style="margin-top:2rem">
+          <h2 style="font-size:1.5rem">English translation</h2>
+          <div class="translation sindhi-text">
+            <p>Bauni, you are very dear to me. Your friendship always brings me happiness, and your laughter makes my days brighter.</p>
+            <p>Our friendship is now eighteen months old. Our first proper conversation began at 6:49, and today our bond has grown a lot. All of this is very precious to me.</p>
+            <p>I am thankful that you are my companion. Though there is distance between us, our hearts are not apart. Your teasing, your little chatter and our silly talk all feel beautiful to me.</p>
+            <p>The things you like, the sky, the flowers and the sea, make me happy whenever I think of them. Wherever you are, you light up the place.</p>
+            <p>I have learnt a little Sindhi, but there is still much more to learn. If I have said anything wrong, please forgive me, and please keep teaching me.</p>
+            <p>May you always be happy, and may every day of yours be as clear as a clean sky. Whenever you feel tired, remember that I am with you.</p>
+            <p>May Waheguru ji bless you and keep you happy always.</p>
+            <p class="sig" style="font-size:1.1rem">Your friend, Aryan</p>
+          </div>
+        </article>
+
+        <div class="paper center reveal" style="margin-top:2rem">
+          <p class="hand" style="font-size:1.2rem">Psst. There's one more thing hidden here. Tap the little flower.</p>
+          <button class="hidden-flower-btn" id="hidden-flower" aria-expanded="false" aria-controls="hidden-msg" aria-label="A small hidden flower">✿</button>
+          <p class="hidden-reveal" id="hidden-msg" aria-live="polite"></p>
+        </div>
+
+        <p class="footer-line">Made with 2% Sindhi vocabulary, 98% confidence and 100% intentions.</p>
+
+        <div class="page-links">
+          <a href="page-04.html">← Back to the nicknames</a>
+          <a href="page-06.html">Next: the Irreplaceable Human Department →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+  <script>
+    (function () {
+      var env = document.getElementById('envelope');
+      var area = document.getElementById('letter-area');
+      env.addEventListener('click', function () {
+        var isOpen = env.classList.toggle('open');
+        env.setAttribute('aria-expanded', String(isOpen));
+        if (isOpen) {
+          area.removeAttribute('hidden');
+          window.setTimeout(function () { area.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 500);
+        } else {
+          area.setAttribute('hidden', '');
+        }
+      });
+
+      var flower = document.getElementById('hidden-flower');
+      var msg = document.getElementById('hidden-msg');
+      flower.addEventListener('click', function () {
+        msg.textContent = 'Next time, I\'ll come with better Sindhi. Promise. Maybe.';
+        flower.setAttribute('aria-expanded', 'true');
+      });
+    })();
+  </script>
+</body>
+</html>

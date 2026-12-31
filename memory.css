@@ -1,0 +1,144 @@
+/* Somewhere in My Favourite Memories. Styles for the memory section only.
+   Builds on style.css and new-year.css. Photos are never cropped (object-fit: contain). */
+
+.memory { position: relative; overflow: hidden; }
+.memory h3 { font-family: var(--serif); font-size: clamp(1.5rem, 4vw, 2rem); text-align: center; margin: 3.5rem 0 1.6rem; }
+.mem-sub { font-family: var(--serif); font-style: italic; text-align: center; color: #8e6b84; margin: 0.5rem auto 0; max-width: 34rem; }
+
+/* ---------- Gift box ---------- */
+.gift { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1.4rem; position: relative; min-height: 70vh; justify-content: center; }
+.gift-msg { font-family: var(--hand); font-size: clamp(1.3rem, 3.4vw, 1.7rem); color: #b56b97; margin: 0; }
+.giftbox {
+  position: relative; width: min(220px, 60vw); height: 200px; margin-top: 1rem;
+  background: none; border: 0; padding: 0; cursor: pointer;
+  filter: drop-shadow(0 18px 24px rgba(150, 100, 150, 0.28));
+  animation: giftGlow 3.2s ease-in-out infinite alternate;
+}
+@keyframes giftGlow { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+.giftbox:focus-visible { outline: 2px solid #c58fb4; outline-offset: 8px; border-radius: 10px; }
+.gb-body { position: absolute; left: 10%; right: 10%; bottom: 0; height: 58%; border-radius: 10px; background: linear-gradient(160deg, #ffd0e3, #f5a9c9); }
+.gb-lid { position: absolute; left: 6%; right: 6%; top: 32%; height: 24%; border-radius: 10px; background: linear-gradient(160deg, #ffe0ee, #f7b6d0); transition: transform 0.9s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.9s ease; }
+.gb-ribbon-v { position: absolute; left: 46%; top: 32%; width: 8%; bottom: 0; background: linear-gradient(90deg, #cdb8f0, #e7dcfb); }
+.gb-ribbon-h { position: absolute; left: 10%; right: 10%; top: 40%; height: 8%; background: linear-gradient(180deg, #cdb8f0, #e7dcfb); }
+.gb-bow { position: absolute; left: 50%; top: 14%; width: 62px; height: 62px; margin-left: -31px; }
+.gb-bow .fl { width: 100%; height: 100%; }
+.giftbox.open .gb-lid { transform: translateY(-120px) rotate(-16deg); opacity: 0; }
+.giftbox.open .gb-ribbon-v, .giftbox.open .gb-ribbon-h, .giftbox.open .gb-bow { transform: scale(0) rotate(120deg); opacity: 0; transition: transform 0.7s ease, opacity 0.7s ease; }
+.giftbox.open { animation: none; }
+.burst { position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; pointer-events: none; animation: burst 1.3s ease-out forwards; }
+.burst .fl { width: 100%; height: 100%; }
+.burst.star { width: 12px; height: 12px; background: #fff3b0; clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+@keyframes burst { from { transform: translate(-50%, -50%) scale(0.2); opacity: 1; } to { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1); opacity: 0; } }
+
+.memories[hidden] { display: none; }
+.memories { animation: fadeIn 1.2s ease both; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Scrapbook gallery ---------- */
+.gallery { position: relative; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6rem 1rem; max-width: 1000px; margin: 0 auto; padding: 0.5rem 0.4rem 1rem; }
+@media (min-width: 760px) { .gallery { grid-template-columns: repeat(4, 1fr); gap: 2.2rem 1.6rem; } }
+.frame {
+  position: relative; display: block; width: 100%; padding: 10px; border: 0; cursor: pointer;
+  background: #fffdf8; box-shadow: 0 12px 26px rgba(120, 80, 110, 0.2);
+  transform: rotate(var(--r, 0deg)); transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.45s ease;
+  font: inherit; color: inherit;
+}
+.frame:hover, .frame:focus-visible { transform: rotate(0deg) translateY(-6px) scale(1.03); box-shadow: 0 22px 40px rgba(120, 80, 110, 0.28); outline: none; }
+.frame:focus-visible { outline: 2px solid #c58fb4; outline-offset: 4px; }
+.frame img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: contain; background: #f4ecdf; }
+.frame .cap { display: block; font-family: var(--hand); color: #8a5577; font-size: 0.98rem; line-height: 1.3; margin-top: 0.5rem; padding: 0 0.2rem; }
+
+.f-polaroid { padding: 10px 10px 16px; }
+.f-polaroid img { aspect-ratio: 1 / 1; }
+.f-floral { background: #fff4f8; box-shadow: inset 0 0 0 3px #f2b8d0, 0 12px 26px rgba(120, 80, 110, 0.2); border-radius: 6px; }
+.f-vintage { background: #f5ead2; box-shadow: inset 0 0 0 5px #fbf4e4, inset 0 0 0 6px #c9a86a, 0 12px 26px rgba(120, 80, 110, 0.2); }
+.f-rounded { background: #e4d6fb; border-radius: 44px; padding: 16px 16px 14px; }
+.f-rounded img { border-radius: 30px; }
+.f-layer::after { content: ""; position: absolute; inset: 8px -8px -8px 8px; z-index: -1; background: #d7f0fb; transform: rotate(3deg); border-radius: 4px; }
+.f-hang::before { content: ""; position: absolute; left: 50%; top: -44px; width: 1.5px; height: 44px; background: #9d86d1; }
+.f-hang::after { content: ""; position: absolute; left: 50%; top: -48px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #c9b3f0; }
+.f-tape::before { content: ""; position: absolute; top: -10px; left: 50%; width: 92px; height: 24px; margin-left: -46px; transform: rotate(-4deg); background: rgba(190, 230, 240, 0.78); z-index: 2; }
+.deco { position: absolute; pointer-events: none; z-index: 0; }
+.deco .fl { width: 100%; height: 100%; }
+.deco-star { width: 14px; height: 14px; background: #ffe98a; clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+.deco-heart { font-size: 1.4rem; color: #f2a3c4; line-height: 1; }
+
+/* ---------- Lightbox ---------- */
+.lightbox, .letter-dialog {
+  border: 0; border-radius: 24px; padding: 0; background: #fffdf8; color: #5d4558;
+  width: min(92vw, 560px); max-height: 88vh; overflow: auto;
+  box-shadow: 0 30px 70px rgba(80, 40, 80, 0.4);
+}
+.lightbox::backdrop, .letter-dialog::backdrop { background: rgba(80, 50, 80, 0.5); backdrop-filter: blur(4px); }
+.lightbox[open], .letter-dialog[open] { animation: pop 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes pop { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+.lightbox img { display: block; width: 100%; max-height: 72vh; object-fit: contain; background: #f4ecdf; }
+.lightbox figcaption { font-family: var(--hand); font-size: 1.25rem; color: #b56b97; text-align: center; padding: 0.9rem 1.2rem 0.4rem; }
+.close-btn { display: block; margin: 0.4rem auto 1rem; font: inherit; color: #8a5577; background: none; border: 1px solid rgba(201, 120, 160, 0.5); border-radius: 999px; padding: 0.5rem 1.2rem; min-height: 44px; cursor: pointer; }
+.ld-inner { padding: 2rem 1.8rem 1.4rem; }
+.ld-title { font-family: var(--hand); font-size: 1.5rem; color: #b56b97; text-align: center; margin: 0 0 1rem; }
+.ld-inner p { font-family: var(--serif); font-size: 1.04rem; line-height: 1.85; margin: 0 0 1em; }
+.ld-inner .sig { font-family: var(--hand); font-size: 1.5rem; color: #b56b97; }
+
+/* ---------- Letters: floral envelopes ---------- */
+.letters { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 1.4rem; max-width: 980px; margin: 0 auto; }
+.env {
+  position: relative; min-height: 120px; padding: 1.3rem 1rem 1rem; text-align: center; cursor: pointer;
+  font: inherit; font-family: var(--serif); font-size: 0.98rem; color: #6b4d63; border: 0; border-radius: 14px;
+  background: linear-gradient(160deg, #fff3e6, #f7d9e6 60%, #e6d6f7);
+  box-shadow: 0 12px 26px rgba(160, 110, 160, 0.22); transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.env::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 42%; border-radius: 14px 14px 0 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%); background: linear-gradient(180deg, #fbe0ec, #f1cde0);
+  transform-origin: top center; transition: transform 0.7s cubic-bezier(0.5, 0, 0.2, 1);
+}
+.env:hover, .env:focus-visible { transform: translateY(-4px); box-shadow: 0 18px 34px rgba(160, 110, 160, 0.3); outline: 2px solid #c58fb4; outline-offset: 3px; }
+.env:hover::before { transform: rotateX(10deg); }
+.env.opened::before { transform: rotateX(180deg); }
+.env .env-n { display: block; font-family: var(--hand); color: #b56b97; font-size: 1.1rem; margin-top: 2.2rem; }
+.env .fl { width: 40px; height: 40px; margin: 0.3rem auto 0; }
+
+/* ---------- Wishing garden ---------- */
+.wish-garden { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 0.6rem; max-width: 900px; margin: 0 auto; }
+.wflower { width: 100%; padding: 0.2rem; border: 0; background: none; cursor: pointer; border-radius: 50%; transition: transform 0.4s ease; }
+.wflower .fl { width: 100%; aspect-ratio: 1; animation: sway 6s ease-in-out var(--d, 0s) infinite alternate; }
+.wflower:hover, .wflower:focus-visible { transform: scale(1.12); outline: 2px solid #c58fb4; outline-offset: 2px; }
+.wflower.picked { animation: picked 0.9s ease both; }
+@keyframes picked { 0% { transform: scale(1); } 40% { transform: scale(1.35) rotate(25deg); } 100% { transform: scale(1.1) rotate(0); } }
+.pick-msg { min-height: 3.6em; max-width: 620px; margin: 1.6rem auto 0; text-align: center; font-family: var(--serif); font-style: italic; font-size: 1.1rem; line-height: 1.7; color: #5d4558; }
+.pick-msg.show { animation: fadeUp 0.7s ease both; }
+
+/* ---------- Jar ---------- */
+.jar2-wrap { display: flex; flex-direction: column; align-items: center; gap: 1.2rem; }
+.jar2 { position: relative; width: min(200px, 56vw); height: 230px; border: 0; padding: 0; cursor: pointer; background: transparent; }
+.jar2::before { content: ""; position: absolute; inset: 0; border-radius: 34px 34px 64px 64px / 28px 28px 56px 56px; background: linear-gradient(90deg, rgba(255,255,255,0.7), rgba(255,255,255,0.16) 30%, rgba(255,255,255,0.12) 70%, rgba(255,255,255,0.6)); border: 2px solid rgba(255,255,255,0.85); box-shadow: inset 0 0 40px rgba(216,198,244,0.6), 0 16px 34px rgba(160,110,160,0.22); }
+.jar2::after { content: ""; position: absolute; left: 18%; right: 18%; top: -12px; height: 24px; border-radius: 10px; background: linear-gradient(180deg, #f6dfa8, #d9b26e); }
+.jar2:focus-visible { outline: 2px solid #c58fb4; outline-offset: 6px; }
+.jar2 .jar-stars { position: absolute; inset: 0; overflow: hidden; border-radius: 34px 34px 64px 64px / 28px 28px 56px 56px; }
+.jar2 .jar-star { position: absolute; width: 12px; height: 12px; background: var(--c); clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); animation: starGlow 3s ease-in-out infinite alternate; }
+.fly-star { position: absolute; width: 16px; height: 16px; background: #fff0a0; clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); pointer-events: none; animation: flyUp 1.5s ease-out forwards; z-index: 3; }
+@keyframes flyUp { from { transform: translate(-50%, 0) scale(0.6); opacity: 1; } to { transform: translate(calc(-50% + var(--dx)), -170px) scale(1.2) rotate(120deg); opacity: 0; } }
+.jar2-msg { min-height: 3.6em; max-width: 560px; text-align: center; font-family: var(--serif); font-style: italic; font-size: 1.1rem; line-height: 1.7; margin: 0; color: #5d4558; }
+
+/* ---------- Corner just for you ---------- */
+.corner-box { text-align: center; max-width: 620px; margin: 0 auto; position: relative; padding: 1.4rem 0.5rem 1rem; }
+.corner-box .sparkles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.corner-flowers { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.8rem; margin: 1.2rem 0; }
+.mini { width: 64px; height: 64px; border: 0; background: none; cursor: pointer; border-radius: 50%; transition: transform 0.35s ease; }
+.mini .fl { width: 100%; height: 100%; }
+.mini:hover, .mini:focus-visible { transform: rotate(-12deg) scale(1.1); outline: 2px solid #c58fb4; outline-offset: 3px; }
+.smile-btn { font: inherit; font-family: var(--serif); font-size: 1.02rem; color: #5b3f57; background: linear-gradient(120deg, #fff0a6, #f8c8dc 50%, #d8c6f4); border: 0; border-radius: 999px; padding: 0.85rem 1.6rem; min-height: 48px; cursor: pointer; box-shadow: 0 10px 28px rgba(196, 132, 184, 0.35); transition: transform 0.3s ease; }
+.smile-btn:hover, .smile-btn:focus-visible { transform: translateY(-2px) scale(1.03); }
+.corner-msg { min-height: 3.6em; margin: 1.2rem auto 0; font-family: var(--serif); font-style: italic; font-size: 1.1rem; line-height: 1.7; color: #5d4558; }
+.corner-msg.show { animation: fadeUp 0.7s ease both; }
+
+/* ---------- Final letter envelope ---------- */
+.final-env { width: min(100%, 420px); margin: 0 auto; display: block; height: 180px; font-size: 1.1rem; }
+.final-env::before { height: 52%; }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .giftbox, .memories, .burst, .wflower .fl, .wflower.picked, .jar2 .jar-star, .fly-star, .lightbox[open], .letter-dialog[open] { animation: none !important; }
+  .gb-lid, .gb-ribbon-v, .gb-ribbon-h, .gb-bow { transition: none; }
+}

@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Little Corner of Our 18 Months · A Little Garden Called 2027</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="new-year.css">
+  <link rel="stylesheet" href="memory.css">
+</head>
+<body class="ny">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a class="brand" href="index.html" aria-label="Back to the garden home">✿</a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="menu" aria-label="Pages">
+      <a href="index.html">Garden</a>
+      <a href="page-02.html">Day Counter &amp; Shore</a>
+      <a href="page-03.html">December Letter</a>
+      <a href="page-04.html">Nicknames</a>
+      <a href="page-05.html">Sindhi</a>
+      <a href="page-06.html">Department</a>
+      <a href="page-07.html">The Long Letter</a>
+      <a href="page-08.html">Eighteen Letters</a>
+      <a href="page-09.html" aria-current="page">2027 Garden</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ 1. THE GRAND WELCOME ============ -->
+    <section class="ny-welcome" id="welcome" aria-labelledby="welcome-title">
+      <div class="ny-rays" aria-hidden="true"></div>
+      <div class="ny-sun" aria-hidden="true"></div>
+      <div id="sparkles" aria-hidden="true"></div>
+      <div id="petals" aria-hidden="true"></div>
+      <div id="butterflies-welcome" aria-hidden="true"></div>
+
+      <div class="meadow" aria-hidden="true">
+        <span class="sway" style="--x:2%;--w:92px;--dur:6.5s;--delay:-1s" data-flower="tulip"></span>
+        <span class="sway" style="--x:9%;--w:110px;--dur:7.5s;--delay:-3s" data-flower="sunflower"></span>
+        <span class="sway" style="--x:19%;--w:80px;--dur:5.5s;--delay:-2s" data-flower="daisy"></span>
+        <span class="sway" style="--x:29%;--w:96px;--dur:8s;--delay:-4s" data-flower="rose"></span>
+        <span class="sway" style="--x:40%;--w:84px;--dur:6s;--delay:-0.5s" data-flower="lavender"></span>
+        <span class="sway" style="--x:52%;--w:104px;--dur:7s;--delay:-2.5s" data-flower="cherry"></span>
+        <span class="sway" style="--x:63%;--w:88px;--dur:6.2s;--delay:-3.5s" data-flower="hydrangea"></span>
+        <span class="sway" style="--x:74%;--w:100px;--dur:7.8s;--delay:-1.5s" data-flower="tulip"></span>
+        <span class="sway" style="--x:84%;--w:86px;--dur:5.8s;--delay:-4.5s" data-flower="daisy"></span>
+        <span class="sway" style="--x:93%;--w:108px;--dur:7.2s;--delay:-2s" data-flower="sunflower"></span>
+      </div>
+
+      <div class="ny-hero-card glass" id="hero-card">
+        <p class="ny-kicker">for my favourite person</p>
+        <h1 id="welcome-title" class="ny-title">Welcome to another year, my bacha.</h1>
+        <p class="ny-intro">365 new days, countless little moments, and a thousand more reasons to smile. I hope this year treats you as gently as flowers welcome the morning.</p>
+        <p><button type="button" class="ny-btn" id="enter">Enter your little garden</button></p>
+      </div>
+    </section>
+
+    <!-- ============ MEMORY BOX: Somewhere in My Favourite Memories ============ -->
+    <section class="ny-section memory" id="memory" aria-labelledby="mem-title">
+      <div class="gift" id="gift">
+        <h2 id="mem-title">Somewhere in My Favourite Memories</h2>
+        <p class="mem-sub">A little collection of moments, photographs and words, all wrapped up for you.</p>
+        <p class="gift-msg">Hey, my bacha. I made a little something for you.</p>
+        <p class="mem-sub">Ready to open your little world?</p>
+        <button type="button" class="giftbox" id="gift-box" aria-label="Untie the ribbon and open your gift">
+          <span class="gb-body" aria-hidden="true"></span><span class="gb-lid" aria-hidden="true"></span>
+          <span class="gb-ribbon-v" aria-hidden="true"></span><span class="gb-ribbon-h" aria-hidden="true"></span>
+          <span class="gb-bow" aria-hidden="true"><span class="fl" data-flower="rose"></span></span>
+        </button>
+        <button type="button" class="ny-btn" id="open-gift">OPEN YOUR GIFT</button>
+      </div>
+
+      <div class="memories" id="memories" hidden>
+        <h3>Little memories, pressed like flowers</h3>
+        <div class="gallery" id="gallery"></div>
+
+        <h3>Letters between the flowers</h3>
+        <div class="letters" id="letters"></div>
+
+        <h3>A garden of little wishes</h3>
+        <div class="wish-garden" id="wish-garden"></div>
+        <p class="pick-msg" id="pick-msg" aria-live="polite">Pick a flower to find the wish hidden inside it.</p>
+
+        <h3>A jar full of things I wish for you.</h3>
+        <div class="jar2-wrap">
+          <button type="button" class="jar2" id="jar2" aria-label="Tap the jar to release a message"><span class="jar-stars" id="jar2-stars" aria-hidden="true"></span></button>
+          <p class="jar2-msg" id="jar2-msg" aria-live="polite">Tap the jar and a little star will float out to you.</p>
+        </div>
+
+        <h3>A little corner just for you</h3>
+        <div class="corner-box">
+          <div class="corner-flowers" id="mini"></div>
+          <button type="button" class="smile-btn" id="smile-btn">One more reason to smile</button>
+          <p class="corner-msg" id="corner-msg" aria-live="polite">Tap a flower or the button for a hidden note.</p>
+        </div>
+
+        <h3>The last letter, for the new year</h3>
+        <div class="center">
+          <button type="button" class="env final-env" id="final-env" aria-label="Open the final letter">Open the final letter</button>
+        </div>
+      </div>
+
+      <dialog class="lightbox" id="lightbox" aria-label="Photo">
+        <figure style="margin:0"><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+        <button type="button" class="close-btn" id="lb-close">Close</button>
+      </dialog>
+      <dialog class="letter-dialog" id="letter-dialog" aria-labelledby="ld-title">
+        <div class="ld-inner">
+          <h4 class="ld-title" id="ld-title"></h4>
+          <div id="ld-body"></div>
+          <button type="button" class="close-btn" id="ld-close">Close the letter</button>
+        </div>
+      </dialog>
+    </section>
+
+    <!-- ============ 2. A SKY FULL OF WISHES ============ -->
+    <section class="ny-section" id="sky" aria-labelledby="sky-title">
+      <div class="ny-head reveal">
+        <h2 id="sky-title">A Sky Full of Wishes</h2>
+        <p>Every flower in this sky is holding a wish for you. Tap one to let it open.</p>
+      </div>
+
+      <div class="sky-grid">
+        <div class="reveal"><article class="wish glass t-pink" style="--d:-1s">
+          <button type="button" class="bloom-btn" aria-expanded="false" aria-controls="w1"><span class="fl" data-flower="sunflower"></span><span class="hint">tap to open</span></button>
+          <p class="wish-body" id="w1" hidden>May your happiness arrive quietly and stay longer than you expect, the way the best things always do with you.</p>
+        </article></div>
+
+        <div class="reveal"><article class="wish glass t-lav" style="--d:-3s">
+          <button type="button" class="bloom-btn" aria-expanded="false" aria-controls="w2"><span class="fl" data-flower="daisy"></span><span class="hint">tap to open</span></button>
+          <p class="wish-body" id="w2" hidden>I wish you the kind of quiet where your shoulders finally drop and you forget there was ever anything to carry.</p>
+        </article></div>
+
+        <div class="reveal"><article class="wish glass t-butter" style="--d:-5s">
+          <button type="button" class="bloom-btn" aria-expanded="false" aria-controls="w3"><span class="fl" data-flower="rose"></span><span class="hint">tap to open</span></button>
+          <p class="wish-body" id="w3" hidden>May you walk into every room this year like you already know you belong there, because you absolutely do.</p>
+        </article></div>
+
+        <div class="reveal"><article class="wish glass t-sage" style="--d:-2s">
+          <button type="button" class="bloom-btn" aria-expanded="false" aria-controls="w4"><span class="fl" data-flower="tulip"></span><span class="hint">tap to open</span></button>
+          <p class="wish-body" id="w4" hidden>I hope the work you have been doing quietly finally gets the light it deserves, and everyone sees what I have always seen.</p>
+        </article></div>
+
+        <div class="reveal"><article class="wish glass t-sky" style="--d:-4s">
+          <button type="button" class="bloom-btn" aria-expanded="false" aria-controls="w5"><span class="fl" data-flower="lavender"></span><span class="hint">tap to open</span></button>
+          <p class="wish-body" id="w5" hidden>May 2027 hand you memories so good you will want to frame them and stand in front of them on a rainy afternoon.</p>
+        </article></div>
+
+        <div class="reveal"><article class="wish glass t-pink" style="--d:-6s">
+          <button type="button" class="bloom-btn" aria-expanded="false" aria-controls="w6"><span class="fl" data-flower="cherry"></span><span class="hint">tap to open</span></button>
+          <p class="wish-body" id="w6" hidden>I wish you a road you have not taken yet, a little scary at the start and completely worth every single step.</p>
+        </article></div>
+
+        <div class="reveal"><article class="wish glass t-lav" style="--d:-1.5s">
+          <button type="button" class="bloom-btn" aria-expanded="false" aria-controls="w7"><span class="fl" data-flower="hydrangea"></span><span class="hint">tap to open</span></button>
+          <p class="wish-body" id="w7" hidden>May you laugh so hard at something silly that you forget what you were worrying about five minutes earlier.</p>
+        </article></div>
+
+        <div class="reveal"><article class="wish glass t-butter" style="--d:-3.5s">
+          <button type="button" class="bloom-btn" aria-expanded="false" aria-controls="w8"><span class="fl" data-flower="sunflower"></span><span class="hint">tap to open</span></button>
+          <p class="wish-body" id="w8" hidden>I hope you keep becoming more of yourself this year, with every year gentler on you than the one before it.</p>
+        </article></div>
+
+        <div class="reveal"><article class="wish glass t-sage" style="--d:-5.5s">
+          <button type="button" class="bloom-btn" aria-expanded="false" aria-controls="w9"><span class="fl" data-flower="daisy"></span><span class="hint">tap to open</span></button>
+          <p class="wish-body" id="w9" hidden>May your body be kind to you, your sleep be deep, and your mornings start with energy you never had to beg for.</p>
+        </article></div>
+
+        <div class="reveal"><article class="wish glass t-sky" style="--d:-2.5s">
+          <button type="button" class="bloom-btn" aria-expanded="false" aria-controls="w10"><span class="fl" data-flower="rose"></span><span class="hint">tap to open</span></button>
+          <p class="wish-body" id="w10" hidden>I wish you a small, random, completely unplanned joy that shows up on an ordinary Tuesday and quietly makes your whole week.</p>
+        </article></div>
+
+        <div class="reveal"><article class="wish glass t-pink" style="--d:-4.5s">
+          <button type="button" class="bloom-btn" aria-expanded="false" aria-controls="w11"><span class="fl" data-flower="tulip"></span><span class="hint">tap to open</span></button>
+          <p class="wish-body" id="w11" hidden>May the people who matter to you keep finding their way back to you, and may you always know how lucky you are to have them.</p>
+        </article></div>
+
+        <div class="reveal"><article class="wish glass t-lav" style="--d:-6.5s">
+          <button type="button" class="bloom-btn" aria-expanded="false" aria-controls="w12"><span class="fl" data-flower="lavender"></span><span class="hint">tap to open</span></button>
+          <p class="wish-body" id="w12" hidden>I hope the dream you are too shy to say out loud gets its chance to become real, one brave little step at a time.</p>
+        </article></div>
+
+        <div class="reveal"><article class="wish glass t-butter" style="--d:-0.5s">
+          <button type="button" class="bloom-btn" aria-expanded="false" aria-controls="w13"><span class="fl" data-flower="cherry"></span><span class="hint">tap to open</span></button>
+          <p class="wish-body" id="w13" hidden>If a day ever feels too heavy, remember that you have carried heavier things before and still showed up with a smile.</p>
+        </article></div>
+
+        <div class="reveal"><article class="wish glass t-sage" style="--d:-3s">
+          <button type="button" class="bloom-btn" aria-expanded="false" aria-controls="w14"><span class="fl" data-flower="hydrangea"></span><span class="hint">tap to open</span></button>
+          <p class="wish-body" id="w14" hidden>May you find more reasons to smile this year than you can count, and may I be around for at least a few of them.</p>
+        </article></div>
+
+        <div class="reveal"><article class="wish glass t-sky" style="--d:-5s">
+          <button type="button" class="bloom-btn" aria-expanded="false" aria-controls="w15"><span class="fl" data-flower="sunflower"></span><span class="hint">tap to open</span></button>
+          <p class="wish-body" id="w15" hidden>I wish you thoughts that stop running in circles and a mind that feels like a quiet garden after the rain.</p>
+        </article></div>
+
+        <div class="reveal"><article class="wish glass t-pink" style="--d:-2s">
+          <button type="button" class="bloom-btn" aria-expanded="false" aria-controls="w16"><span class="fl" data-flower="daisy"></span><span class="hint">tap to open</span></button>
+          <p class="wish-body" id="w16" hidden>May good news arrive when you least expect it and make you scream into a pillow with happiness.</p>
+        </article></div>
+
+        <div class="reveal"><article class="wish glass t-lav" style="--d:-4s">
+          <button type="button" class="bloom-btn" aria-expanded="false" aria-controls="w17"><span class="fl" data-flower="rose"></span><span class="hint">tap to open</span></button>
+          <p class="wish-body" id="w17" hidden>May the people around you notice the effort you make even when you never mention it, and may you feel every bit of that noticing.</p>
+        </article></div>
+
+        <div class="reveal"><article class="wish glass t-butter" style="--d:-6s">
+          <button type="button" class="bloom-btn" aria-expanded="false" aria-controls="w18"><span class="fl" data-flower="tulip"></span><span class="hint">tap to open</span></button>
+          <p class="wish-body" id="w18" hidden>I hope you talk to yourself this year the way you would talk to me on my worst day: gently, and without any judgement at all.</p>
+        </article></div>
+
+        <div class="reveal"><article class="wish glass t-sage" style="--d:-1s">
+          <button type="button" class="bloom-btn" aria-expanded="false" aria-controls="w19"><span class="fl" data-flower="lavender"></span><span class="hint">tap to open</span></button>
+          <p class="wish-body" id="w19" hidden>May you say yes to the thing that scares you a little, and discover you were braver than you ever gave yourself credit for.</p>
+        </article></div>
+
+        <div class="reveal"><article class="wish glass t-sky" style="--d:-3.2s">
+          <button type="button" class="bloom-btn" aria-expanded="false" aria-controls="w20"><span class="fl" data-flower="cherry"></span><span class="hint">tap to open</span></button>
+          <p class="wish-body" id="w20" hidden>I wish you permission to rest without earning it first, and a few lazy afternoons that feel like a small gift.</p>
+        </article></div>
+
+        <div class="reveal"><article class="wish glass t-pink" style="--d:-5.8s">
+          <button type="button" class="bloom-btn" aria-expanded="false" aria-controls="w21"><span class="fl" data-flower="hydrangea"></span><span class="hint">tap to open</span></button>
+          <p class="wish-body" id="w21" hidden>May even your rainy days smell like something good, and may a cup of chai be waiting for you when you need one most.</p>
+        </article></div>
+
+        <div class="reveal"><article class="wish glass t-lav" style="--d:-2.2s">
+          <button type="button" class="bloom-btn" aria-expanded="false" aria-controls="w22"><span class="fl" data-flower="sunflower"></span><span class="hint">tap to open</span></button>
+          <p class="wish-body" id="w22" hidden>I hope the plans you make this year fall into place more often than you expect, and that the detours turn out to be the best parts.</p>
+        </article></div>
+
+        <div class="reveal"><article class="wish glass t-butter" style="--d:-4.2s">
+          <button type="button" class="bloom-btn" aria-expanded="false" aria-controls="w23"><span class="fl" data-flower="daisy"></span><span class="hint">tap to open</span></button>
+          <p class="wish-body" id="w23" hidden>May there be a hundred more ridiculous conversations between us that we are still quoting to each other when we are old and grey.</p>
+        </article></div>
+
+        <div class="reveal"><article class="wish glass t-sage" style="--d:-6.8s">
+          <button type="button" class="bloom-btn" aria-expanded="false" aria-controls="w24"><span class="fl" data-flower="rose"></span><span class="hint">tap to open</span></button>
+          <p class="wish-body" id="w24" hidden>I wish you new interests this year, and a few old ones that quietly become important again, the way good things sometimes do.</p>
+        </article></div>
+
+        <div class="reveal"><article class="wish glass t-sky" style="--d:-1.2s">
+          <button type="button" class="bloom-btn" aria-expanded="false" aria-controls="w25"><span class="fl" data-flower="tulip"></span><span class="hint">tap to open</span></button>
+          <p class="wish-body" id="w25" hidden>May wherever you end up feeling like home have a place saved in it for your favourite people, and may you always find your way back to them.</p>
+        </article></div>
+
+        <div class="reveal"><article class="wish glass t-pink" style="--d:-3.8s">
+          <button type="button" class="bloom-btn" aria-expanded="false" aria-controls="w26"><span class="fl" data-flower="cherry"></span><span class="hint">tap to open</span></button>
+          <p class="wish-body" id="w26" hidden>I hope the next twelve months give you a reason to look forward to every single morning, even the ones that start slowly.</p>
+        </article></div>
+      </div>
+    </section>
+
+    <!-- ============ 3. FLOWERS WITH MEANINGS ============ -->
+    <section class="ny-section" id="flowers" aria-labelledby="flowers-title">
+      <div class="ny-head reveal">
+        <h2 id="flowers-title">Flowers With Meanings</h2>
+        <p>Every flower in this garden is saying something to you. Tap one to hear what.</p>
+      </div>
+
+      <div class="flower-grid reveal">
+        <button type="button" class="flower-btn" data-key="sunflower" aria-pressed="false">
+          <span class="fl" data-flower="sunflower"></span><span class="fname">Sunflower</span><span class="fmean">happiness</span>
+        </button>
+        <button type="button" class="flower-btn" data-key="daisy" aria-pressed="false">
+          <span class="fl" data-flower="daisy"></span><span class="fname">White daisy</span><span class="fmean">innocence and peace</span>
+        </button>
+        <button type="button" class="flower-btn" data-key="rose" aria-pressed="false">
+          <span class="fl" data-flower="rose"></span><span class="fname">Pink rose</span><span class="fmean">affection</span>
+        </button>
+        <button type="button" class="flower-btn" data-key="tulip" aria-pressed="false">
+          <span class="fl" data-flower="tulip"></span><span class="fname">Tulip</span><span class="fmean">new beginnings</span>
+        </button>
+        <button type="button" class="flower-btn" data-key="lavender" aria-pressed="false">
+          <span class="fl" data-flower="lavender"></span><span class="fname">Lavender</span><span class="fmean">calmness</span>
+        </button>
+        <button type="button" class="flower-btn" data-key="cherry" aria-pressed="false">
+          <span class="fl" data-flower="cherry"></span><span class="fname">Cherry blossom</span><span class="fmean">beautiful moments</span>
+        </button>
+        <button type="button" class="flower-btn" data-key="hydrangea" aria-pressed="false">
+          <span class="fl" data-flower="hydrangea"></span><span class="fname">Blue hydrangea</span><span class="fmean">gratitude</span>
+        </button>
+      </div>
+
+      <div class="flower-note glass reveal" aria-live="polite">
+        <p class="fn-title" id="fn-title">tap a flower</p>
+        <p class="fn-text" id="fn-text">Each one carries a little wish, and every wish is for you.</p>
+      </div>
+    </section>
+
+    <!-- ============ 4. A LETTER FOR THE NEW YEAR ============ -->
+    <section class="ny-section" id="letter" aria-labelledby="letter-title">
+      <div class="ny-head reveal">
+        <h2 id="letter-title">A Letter for the New Year</h2>
+        <p>Tap the envelope whenever you are ready.</p>
+      </div>
+
+      <div class="letter-stage">
+        <button type="button" class="envelope" id="envelope" aria-expanded="false" aria-controls="letter-sheet" aria-label="Open the letter for the new year">
+          <span class="env-body" aria-hidden="true">
+            <span class="fl e1" data-flower="daisy"></span>
+            <span class="fl e2" data-flower="rose"></span>
+          </span>
+          <span class="env-flap" aria-hidden="true"></span>
+          <span class="seal" aria-hidden="true"><span class="fl" data-flower="rose"></span></span>
+          <span class="env-label">for my bacha · 2027</span>
+        </button>
+
+        <article class="letter-sheet" id="letter-sheet" hidden aria-label="The letter">
+          <span class="corner c-tl" aria-hidden="true"><span class="fl" data-flower="daisy"></span></span>
+          <span class="corner c-tr" aria-hidden="true"><span class="fl" data-flower="lavender"></span></span>
+          <span class="corner c-bl" aria-hidden="true"><span class="fl" data-flower="cherry"></span></span>
+          <span class="corner c-br" aria-hidden="true"><span class="fl" data-flower="sunflower"></span></span>
+
+          <div class="lp-stage">
+            <section class="lp-page" aria-label="Letter, page 1">
+              <p class="lp-salute">To my bacha,</p>
+              <p>Another year is here, and before anything else, I just want to wish you a year filled with things that make your heart happy.</p>
+              <p>I hope 2027 brings you beautiful mornings, unexpected reasons to laugh, achievements you once only dreamed about and moments that remind you how precious life can be.</p>
+            </section>
+
+            <section class="lp-page" aria-label="Letter, page 2">
+              <p>I hope you never forget how much goodness you carry within yourself. I hope you keep growing, discovering, learning and becoming everything you wish to be.</p>
+              <p>And through all the different chapters this year brings, I hope you always have reasons to smile.</p>
+            </section>
+
+            <section class="lp-page" aria-label="Letter, page 3">
+              <p>Thank you for being such a beautiful part of my world. Here's to another year of memories, silly conversations, endless nok-jhok and countless little moments that become unforgettable.</p>
+              <p>Happy New Year, my bacha.</p>
+              <p class="lp-sign">With lots of love,<span class="name">Aryan</span></p>
+            </section>
+          </div>
+
+          <div class="lp-controls">
+            <button type="button" class="lp-btn" id="lp-prev" disabled>← Previous</button>
+            <span class="lp-count" id="lp-count" aria-live="polite">page 1 of 3</span>
+            <button type="button" class="lp-btn" id="lp-next">Turn the page →</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 5. THE SOUND OF A BEAUTIFUL MORNING ============ -->
+    <section class="ny-section" id="sound" aria-labelledby="sound-title">
+      <div class="ny-head reveal">
+        <h2 id="sound-title">The Sound of a Beautiful Morning</h2>
+      </div>
+      <div class="sound-card glass reveal">
+        <p>Gentle birds, a soft morning breeze, the quiet sea and a very calm garden, playing softly in the background. The sounds stay off until you choose to turn them on.</p>
+        <button type="button" class="ny-btn soft" data-sound-toggle aria-pressed="false">Garden sounds: off</button>
+      </div>
+    </section>
+
+    <!-- ============ 6. 2027 MEMORY JAR ============ -->
+    <section class="ny-section" id="jar-section" aria-labelledby="jar-title">
+      <div class="ny-head reveal">
+        <h2 id="jar-title">Little things I wish for you in 2027</h2>
+        <p>Tap the jar and catch a wish.</p>
+      </div>
+
+      <div class="jar-wrap reveal">
+        <button type="button" class="jar" id="jar" aria-label="Tap the jar to reveal a wish for 2027">
+          <span class="jar-lid" aria-hidden="true"></span>
+          <span class="jar-inner" id="jar-inner" aria-hidden="true"></span>
+        </button>
+        <div class="jar-reveal glass" aria-live="polite">
+          <p id="jar-text">Tap the jar and a wish will drift out to you.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7. THE FINAL SURPRISE ============ -->
+    <section class="finale" id="finale" aria-labelledby="finale-title">
+      <span class="bloom" style="--x:6%;--y:12%;--w:110px;--d:0.2s" aria-hidden="true"><span class="fl" data-flower="sunflower"></span></span>
+      <span class="bloom" style="--x:80%;--y:8%;--w:120px;--d:0.5s" aria-hidden="true"><span class="fl" data-flower="rose"></span></span>
+      <span class="bloom" style="--x:14%;--y:66%;--w:100px;--d:0.8s" aria-hidden="true"><span class="fl" data-flower="tulip"></span></span>
+      <span class="bloom" style="--x:84%;--y:62%;--w:112px;--d:1.1s" aria-hidden="true"><span class="fl" data-flower="lavender"></span></span>
+      <span class="bloom" style="--x:2%;--y:38%;--w:84px;--d:1.4s" aria-hidden="true"><span class="fl" data-flower="daisy"></span></span>
+      <span class="bloom" style="--x:90%;--y:36%;--w:90px;--d:1.7s" aria-hidden="true"><span class="fl" data-flower="cherry"></span></span>
+      <span class="bloom" style="--x:40%;--y:2%;--w:80px;--d:2s" aria-hidden="true"><span class="fl" data-flower="hydrangea"></span></span>
+      <span class="bloom" style="--x:52%;--y:84%;--w:96px;--d:2.3s" aria-hidden="true"><span class="fl" data-flower="daisy"></span></span>
+      <span class="bloom" style="--x:24%;--y:86%;--w:72px;--d:2.6s" aria-hidden="true"><span class="fl" data-flower="rose"></span></span>
+      <span class="bloom" style="--x:70%;--y:86%;--w:78px;--d:2.9s" aria-hidden="true"><span class="fl" data-flower="sunflower"></span></span>
+      <div id="butterflies-finale" aria-hidden="true"></div>
+
+      <div class="finale-card glass">
+        <h2 id="finale-title">New year, new memories, same special place in my little world.</h2>
+        <p class="finale-line">May 2027 be exceptionally kind to you, my bacha.</p>
+        <p class="finale-sign">Happy New Year, my favourite human.<span class="name">— Aryan</span></p>
+      </div>
+    </section>
+
+    <div class="ny-footer">
+      <a class="btn ghost" href="index.html">Back to the garden home</a>
+      <a class="btn ghost" href="page-08.html">Eighteen Letters</a>
+    </div>
+
+  </main>
+
+  <button type="button" class="sound-toggle" data-sound-toggle aria-pressed="false">Garden sounds: off</button>
+
+  <script src="main.js"></script>
+  <script src="new-year.js"></script>
+  <script src="memory.js"></script>
+</body>
+</html>
